@@ -35,6 +35,11 @@
 // includes patches for multiview from
 // https://github.com/CedricGuillemet/ImGuizmo/issues/15
 
+namespace ImGui {
+   inline void CaptureMouseFromApp(bool want_capture_mouse = true) {
+         SetNextFrameWantCaptureMouse(want_capture_mouse);
+   }
+}
 namespace ImGuizmo
 {
    static const float ZPI = 3.14159265358979323846f;
@@ -715,7 +720,9 @@ namespace ImGuizmo
       trans.TransformPoint(worldPos, mat);
       trans *= 0.5f / trans.w;
       trans += makeVect(0.5f, 0.5f);
-      trans.y = 1.f - trans.y;
+      #ifndef IMGUIZMO_VULKAN_COORDS
+         trans.y = 1.f - trans.y;
+      #endif
       trans.x *= size.x;
       trans.y *= size.y;
       trans.x += position.x;
